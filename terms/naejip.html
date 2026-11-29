@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>내집마련 필수 용어 · 원팀 프로젝트</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<style>
+:root{--bg:#F7F8FA;--white:#FFF;--dark:#1C2B4A;--acc:#1B2A4E;--acc-soft:#EEF1F7;--acc-lt:#B9C8E2;--pink:#E5487A;--pink-soft:#FDEEF3;
+  --text:#14181F;--text-md:#5A6172;--text-lt:#6B7280;--border:#E6E8EE;--ok:#1E7A46;--ok-bg:#E3F4EA;--miss:#791F1F;--miss-bg:#FCEBEB}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Pretendard',-apple-system,sans-serif;color:var(--text);line-height:1.6;background:var(--bg);-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+.page{max-width:480px;margin:0 auto;background:var(--white);min-height:100vh;padding-bottom:40px}
+header{background:var(--dark);color:#fff;padding:22px 20px 18px}
+header a{color:var(--acc-lt);font-size:13px;text-decoration:none}
+header h1{font-size:22px;line-height:1.35;margin-top:10px}
+header p{font-size:13.5px;color:#D5DDEC;margin-top:6px}
+.tabs{display:flex;gap:6px;padding:14px 16px 0;position:sticky;top:0;background:#fff;z-index:2;border-bottom:1px solid var(--border)}
+.tabs button{flex:1;border:0;background:none;font:700 15px Pretendard,sans-serif;color:var(--text-lt);padding:8px 0 11px;border-bottom:3px solid transparent;cursor:pointer}
+.tabs button.on{color:var(--acc);border-bottom-color:var(--acc)}
+.tabs small{display:block;font-size:10.5px;font-weight:600;color:#4CAF7A;margin-top:-1px;height:14px}
+.top{padding:18px 20px 4px}
+.top .t{font-size:18px;font-weight:800}
+.top .s{font-size:13px;color:var(--text-lt);margin-top:2px}
+.bar{height:8px;background:var(--acc-soft);border-radius:99px;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .3s}
+.cnt{font-size:12.5px;color:var(--text-md);margin-top:6px;display:flex;justify-content:space-between}
+.modes{display:flex;background:var(--acc-soft);border-radius:10px;padding:3px;margin:14px 20px 4px}
+.modes button{flex:1;border:0;background:none;border-radius:8px;padding:8px 0;font:700 13.5px Pretendard,sans-serif;color:var(--text-md);cursor:pointer}
+.modes button.on{background:#fff;color:var(--acc);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.hint{font-size:12.5px;color:var(--text-lt);padding:8px 20px 0}
+.list{padding:8px 16px 0}
+.card{border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-top:10px;background:#fff}
+.card.known{background:#FAFBFC}
+.card .hd{display:flex;align-items:flex-start;gap:10px;cursor:pointer}
+.card .no{font-size:12px;font-weight:800;color:var(--acc-lt);min-width:20px;padding-top:3px}
+.card .tm{flex:1}
+.card .tm b{font-size:16.5px;font-weight:800}
+.card .tm span{display:block;font-size:12.5px;color:var(--text-lt)}
+.card .tog{font-size:12px;font-weight:700;color:var(--acc);white-space:nowrap;padding-top:3px}
+.card .bd{margin-top:10px;padding-left:30px}
+.card .df{font-size:14.5px;color:var(--text)}
+.card .wy{font-size:13px;color:var(--text-md);background:var(--acc-soft);border-radius:8px;padding:8px 10px;margin-top:8px}
+.card .wy em{font-style:normal;font-weight:800;color:var(--acc)}
+.card .kn{margin-top:10px;display:flex;gap:6px}
+.card .kn button{flex:1;border:1px solid var(--border);background:#fff;border-radius:8px;padding:7px 0;font:700 13px Pretendard,sans-serif;color:var(--text-md);cursor:pointer}
+.card .kn button.y.on{background:var(--ok-bg);border-color:#BFE3CC;color:var(--ok)}
+.card .kn button.n.on{background:var(--pink-soft);border-color:#F5C3D3;color:var(--pink)}
+.card .tm .mark{display:inline-block;font-size:11px;font-weight:800;border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.mark.y{background:var(--ok-bg);color:var(--ok)}.mark.n{background:var(--pink-soft);color:var(--pink)}
+.quiz{padding:14px 20px 0}
+.qbox{border:1px solid var(--border);border-radius:14px;padding:18px 16px}
+.qbox .qn{font-size:12.5px;color:var(--text-lt);font-weight:700}
+.qbox .qd{font-size:15.5px;margin-top:8px;font-weight:600}
+.qbox .ch{display:grid;gap:8px;margin-top:14px}
+.qbox .ch button{text-align:left;border:1px solid var(--border);background:#fff;border-radius:10px;padding:11px 14px;font:700 15px Pretendard,sans-serif;color:var(--text);cursor:pointer}
+.qbox .ch button.ok{background:var(--ok-bg);border-color:#9FD5B4;color:var(--ok)}
+.qbox .ch button.bad{background:var(--miss-bg);border-color:#EFB9B9;color:var(--miss)}
+.qbox .fb{font-size:13px;color:var(--text-md);margin-top:12px}
+.btn{display:block;width:100%;border:0;border-radius:10px;background:var(--acc);color:#fff;font:700 15px Pretendard,sans-serif;padding:13px 0;margin-top:14px;cursor:pointer}
+.btn.sub{background:var(--acc-soft);color:var(--acc)}
+.done{text-align:center;padding:26px 10px}
+.done b{font-size:34px;display:block}
+.note{font-size:11.5px;color:var(--text-lt);padding:20px 20px 0;line-height:1.55}
+</style></head>
+<body><div class="page">
+<header><a href="../" onclick="if(document.referrer.indexOf(location.host)>=0){history.back();return false}">‹ 과제방으로</a><h1>내집마련 강의 전<br>꼭 알아야 할 용어</h1><p>강의마다 15개씩. 강의 전엔 예습, 듣고 나선 퀴즈로 복습해요.</p></header>
+<nav class="tabs" id="tabs"></nav>
+<div id="app"></div>
+<p class="note">숫자(한도·비율·세율)는 강의 때 기준이에요. 대출 규제와 세법은 자주 바뀌니 실제로 쓰기 전에 은행·증권사에서 한 번 더 확인해 주세요. 특정 상품을 추천하는 자료가 아니에요.</p>
+</div>
+<script>
+const DATA = [{"lec": 1, "sub": "절세계좌 · ETF", "terms": [{"term": "절세계좌", "full": "", "def": "말 그대로 세금을 줄여주는 계좌예요. 비과세·과세이연·세액공제 세 가지 혜택이 있고, ISA·연금저축펀드·IRP 세 가지가 있어요.", "why": "1강 전체 주제로, 목돈 만들기를 이 계좌로 하자는 게 강의의 출발점이에요."}, {"term": "ISA", "full": "개인종합자산관리계좌", "def": "주식·ETF 등을 한 계좌에서 굴리며 비과세·저율분리과세를 받는 계좌예요. 만 19세 이상 가입, 연 2,000만 원(최대 1억)까지 넣을 수 있고 3년 이상 유지해야 혜택을 받아요. 안 쓴 납입 한도는 다음 해로 이월되고, 직접 매매가 되는 중개형은 증권사에서 만들어요.", "why": "부부 절세계좌 1순위로, 목돈 만들기를 이 계좌에서 하자고 해요."}, {"term": "서민형 ISA", "full": "", "def": "납입 한도는 일반형과 같고 비과세 한도만 커요(일반형 200만 원, 서민형 400만 원). 근로소득 5,000만 원 이하(종합소득 3,800만 원 이하) 같은 소득 조건이 있어서, 가입할 때 증권사에서 해당되는지 확인해요.", "why": "조건이 되면 서민형으로, 빨리 만들수록 이득이라고 해요."}, {"term": "비과세", "full": "", "def": "세금이 아예 없다는 뜻이에요. ISA는 정해진 한도(일반형 200만 원·서민형 400만 원)까지 수익에 세금을 안 매겨요.", "why": "절세계좌가 필요한 이유 세 가지 중 첫째로 나와요."}, {"term": "분리과세 (저율분리과세)", "full": "", "def": "다른 소득과 합치지 않고 따로, 낮은 세율로 세금을 매기는 것이에요. ISA는 비과세 한도를 넘는 수익에 9.9%만 매겨요(원래는 15.4%).", "why": "분리과세 덕분에 금융소득종합과세·건강보험료 계산에서 빠진다는 게 ISA의 핵심 장점이에요."}, {"term": "과세이연", "full": "", "def": "세금을 뒤로 미뤄주는 것이에요. 배당·이자·매매차익 세금 15.4%를 당장 떼지 않고 그 돈까지 굴린 뒤, 나중에 비과세나 저율과세로 내요.", "why": "절세계좌의 혜택이자, 연금계좌에 해외 ETF 배당주를 담으면 이 효과가 사라진다는 설명에 나와요."}, {"term": "세액공제", "full": "", "def": "이미 매겨진 세금에서 직접 빼주는 것이라 현금을 그대로 돌려받는 효과예요. 소득 자체를 줄여주는 소득공제와는 달라요. 연봉 5,500만 원 이하는 16.5%, 초과는 13.2%를 돌려받아요.", "why": "연금저축(600만 원)·IRP(합산 900만 원) 세액공제를 어떻게 채우는지 나와요."}, {"term": "금융소득종합과세", "full": "", "def": "일반 계좌의 이자·배당이 1년에 2,000만 원을 넘으면 다른 소득과 합쳐서 최대 49.5%의 높은 세율로 세금을 매기는 것이에요. 국내 상장 해외 ETF는 매매차익도 배당소득으로 쳐요.", "why": "ISA·절세계좌를 써야 하는 이유로 계속 나와요."}, {"term": "건강보험 지역가입자·직장가입자·피부양자", "full": "", "def": "직장인은 직장가입자, 프리랜서 등은 지역가입자, 가족 보험에 얹혀 있으면 피부양자예요. 지역가입자는 금융소득이 1,000만 원을 넘으면 전액, 직장가입자는 월급 외 소득 2,000만 원 초과분에 건보료가 붙고, 피부양자는 합산 소득이 2,000만 원을 넘으면 자격을 잃어요.", "why": "이자·배당이 건보료까지 올린다는 설명과, 노후 '건보료 폭탄'을 피하려면 절세계좌가 필요하다는 이유로 나와요. 직장가입자 기준을 1,000만 원으로 낮추는 안은 2026년 10월 기준 검토 중이에요."}, {"term": "연금저축펀드", "full": "", "def": "누구나 만들 수 있는 노후용 절세계좌예요. 연 1,800만 원(IRP 합산)까지 넣고 세액공제는 600만 원까지예요. 5년 이상 넣고 만 55세 이후 연금으로 받으면 3.3~5.5%만 내고, 중도인출하면 세액공제 받은 돈에 16.5%가 붙어요.", "why": "부부 절세계좌 2순위로, 세액공제와 노후 준비를 같이 하고 싶을 때 쓰라고 해요."}, {"term": "IRP", "full": "개인형퇴직연금", "def": "소득이 있는 사람만 만드는 퇴직연금 계좌예요. 세액공제 한도가 연금저축 포함 900만 원으로 가장 크지만, 안전자산(예금·채권)을 30% 꼭 채워야 하고 법에 정한 사유가 아니면 중도인출이 사실상 어려워요.", "why": "부부 절세계좌 3순위로, 여유가 있을 때 쓰는 계좌로 나와요."}, {"term": "ETF", "full": "상장지수펀드 (Exchange Traded Fund)", "def": "주식시장에서 사고파는 펀드예요. 한 주만 사도 여러 기업에 나눠 투자하는 효과가 있고, 일반 펀드보다 비용이 싸고 실시간으로 거래돼요.", "why": "1강 PART 2 주제로, 절세계좌 안에서 무엇을 살지 설명하는 기본 단위예요."}, {"term": "국내 상장 해외 ETF", "full": "", "def": "한국 증시에 상장됐지만 미국 지수 같은 해외 자산을 따라가는 ETF예요. 일반 계좌에서는 매매차익과 배당 모두 15.4% 배당소득세 대상이라 금융소득종합과세에 잡힐 수 있어요.", "why": "그래서 ISA 같은 절세계좌에서 굴리라는 게 강의의 결론이에요."}, {"term": "S&P500 · 나스닥100", "full": "", "def": "미국 대표 기업 500개를 담은 지수와, 나스닥 상장사 중 금융주를 뺀 시가총액 상위 100개를 담은 지수예요. 강의 기준 연평균 수익률은 S&P500 약 10~12%, 나스닥100 약 15~18%예요.", "why": "목돈 만들기용 적립식 장기투자의 기준 지수로 비교해요."}, {"term": "MDD", "full": "최대 낙폭 (Maximum Drawdown)", "def": "고점에서 가장 크게 떨어졌던 폭이에요. 강의 기준 역대 최대 낙폭은 S&P500 −50% 내외(2008), 나스닥100 −80% 내외(닷컴)예요.", "why": "수익률만큼 '부부가 견딜 수 있는 하락폭'으로 지수를 고르라는 기준으로 나와요."}]}, {"lec": 2, "sub": "내 집 마련 대출", "terms": [{"term": "주택담보대출 (주담대)", "full": "", "def": "사는 집을 담보로 은행에서 받는 대출이에요.", "why": "2강 전체가 내 집 마련용 주담대를 얼마나, 어떻게 받을지에 대한 이야기예요. 여윳돈으로 중간중간 갚기보다 집 팔 때 갚으라고 해요."}, {"term": "LTV", "full": "주택담보인정비율 (Loan To Value)", "def": "집값 대비 대출 비율이에요. 집값 10억에 LTV 60%면 6억까지 빌릴 수 있다는 뜻이에요. 강의 기준 일반 대출은 규제지역 40%·비규제지역 70%, 생애최초는 70%·80%예요.", "why": "대출 한도를 정하는 첫 번째 기준으로 나와요."}, {"term": "DTI", "full": "총부채상환비율 (Debt To Income)", "def": "소득 대비 1년에 갚는 돈의 비율이에요. 기존 대출은 이자만 계산해서 DSR보다 느슨해요. 연봉 6천만 원에 DTI 60%면 1년 상환액 3,600만 원까지 가능해요.", "why": "디딤돌·보금자리론 같은 정책대출은 DSR 대신 DTI(60%)를 봐요."}, {"term": "DSR", "full": "총부채원리금상환비율 (Debt Service Ratio)", "def": "소득 대비, 내가 가진 모든 대출의 원금+이자를 1년에 얼마나 갚는지 보는 비율이에요. 가장 깐깐한 기준이고, 일반 대출은 1금융권 40%·2금융권 50%예요.", "why": "LTV로 한도가 나와도 소득이 낮으면 DSR에서 먼저 막힌다는 걸 보여줘요."}, {"term": "스트레스 DSR", "full": "", "def": "앞으로 금리가 오를 수 있다고 보고, DSR을 계산할 때만 금리를 더 얹어 한도를 줄이는 제도예요(실제 금리가 오르는 건 아니에요). 수도권 +3.0%, 지방 +0.75%를 얹어요.", "why": "요즘은 연봉에 5 정도를 곱하면 대략 한도가 나온다는 설명의 이유예요."}, {"term": "주기형 · 혼합형 · 변동형 금리", "full": "", "def": "주기형은 5년 등 주기마다 금리가 다시 고정되고, 혼합형은 처음 5년 고정 뒤 변동, 변동형은 시장 금리 따라 계속 바뀌어요. 스트레스 금리를 주기형 30%, 혼합형 60%, 변동형 100% 얹어서 주기형 한도가 가장 커요.", "why": "금리 유형만 바꿔도 대출 한도가 달라진다는 예시로 나와요. 금리 차이도 같이 비교하라고 해요."}, {"term": "거치식 · 비거치식", "full": "", "def": "거치식은 처음 얼마 동안 이자만 내다가 나중에 원금도 같이 갚고, 비거치식은 처음부터 원금과 이자를 같이 갚아요. 대부분 비거치식이에요.", "why": "주담대 이자 소득공제 한도와 장래소득 인정 조건(비거치식)에 나와요."}, {"term": "원금균등 · 원리금균등 · 체증식", "full": "", "def": "원금균등은 매달 원금을 똑같이 갚아 갈수록 부담이 줄고, 원리금균등은 매달 같은 금액을 내요. 체증식은 처음엔 적게 내다가 점점 늘어나요.", "why": "추천 순서는 체증식 → 원리금균등 → 원금균등이고, 체증식은 정책대출에서만 된다고 해요."}, {"term": "장래소득 인정", "full": "", "def": "DSR을 계산할 때 앞으로 오를 소득까지 얹어서 인정해 주는 제도예요. 만 35세 이하 무주택 근로소득자의 주담대만 되고, 만기 10년 이상·비거치식이어야 해요.", "why": "이걸 모르고 대출받는 청년이 많다며, 한도를 늘리는 방법으로 나와요."}, {"term": "방공제", "full": "", "def": "집이 경매로 넘어가도 세입자에게 먼저 돌려줘야 하는 소액임차보증금만큼 대출 한도에서 미리 빼는 거예요. 서울은 5,500만 원이 빠져요.", "why": "LTV로 7억을 기대했는데 6억 4,500만 원만 나오는 '멘붕'을 막으려면 꼭 체크하라고 해요. 보금자리론은 방공제가 없어요."}, {"term": "소액임차인 최우선변제금", "full": "", "def": "보증금이 적은 세입자는 집이 경매로 넘어가도 정해진 금액만큼은 가장 먼저 돌려받게 해주는 금액이에요. 강의 기준 서울 5,500만 원, 과밀억제권역 등 4,800만 원, 광역시 등 2,800만 원, 그 밖 2,500만 원이에요.", "why": "방공제 금액이 바로 이 금액이라서 나와요."}, {"term": "모기지보험 (MCG · MCI)", "full": "MCG 모기지신용보증(주택금융공사) · MCI 모기지신용보험(서울보증보험)", "def": "가입하면 방공제 없이 대출이 나오게 해주는 보험이에요. 비용은 크지 않아요.", "why": "대출 받을 때 \"방공제를 하나요? 하면 MCG·MCI 가입 되나요?\"를 꼭 물어보라고 해요."}, {"term": "KB시세", "full": "KB부동산 시세", "def": "KB부동산이 정하는 아파트 시세예요. 대출 한도를 계산할 때 기준으로 많이 써요. KB부동산이나 네이버 부동산에서 볼 수 있어요.", "why": "디딤돌·보금자리론 가격 기준과 일반대출 한도(수도권 15억 이하 6억)가 KB시세로 갈린다고 해요."}, {"term": "정책대출 (디딤돌 · 보금자리론 · 신생아 특례)", "full": "", "def": "정부가 지원하는 낮은 금리의 주담대예요. DSR을 안 보고 체증식이 되지만 소득·집값 조건이 있어요. 강의 기준 디딤돌 5억 이하(신혼·2자녀 6억), 보금자리론 6억 이하, 신생아 특례 9억 이하 집이 대상이에요.", "why": "6억 이하 집이라면 정책대출부터 확인하고 일반대출과 비교하라고 해요."}, {"term": "생애최초", "full": "", "def": "세대원 모두 집을 가져본 적 없는 사람이 처음 집을 사는 경우예요. 대출 한도를 더 쳐줘요. 강의 기준 정책대출 LTV 80%(수도권·규제지역 70%)예요.", "why": "대출 한도·방공제 예외·혼인신고 시기 판단에 계속 나와요."}]}, {"lec": 3, "sub": "입지 분석", "terms": [{"term": "입지", "full": "", "def": "집이 자리한 땅의 조건이에요. 이 강의에서는 일자리·교통·학군·환경 네 가지의 조합으로 봐요.", "why": "3강 전체 주제로, 오를 집을 고르려면 입지를 먼저 보라고 해요."}, {"term": "수요", "full": "", "def": "그 동네, 그 아파트에 살고 싶어하는 사람이에요. 아이 없는 집과 아이 있는 집 수요를 둘 다 받을 수 있는 곳이 팔기 좋아요.", "why": "\"부동산은 수요랑 입지가 끝\"이라며, 지방은 수요가 줄어 핵심지만 보라고 해요."}, {"term": "프롭테크", "full": "부동산(Property) + 기술(Technology)", "def": "부동산 정보를 보여주는 앱·사이트예요. 강의에서는 통계지리정보서비스·호갱노노·아실·리치고·손품왕·네이버부동산을 써요.", "why": "입지를 직접 확인하는 '손품' 도구로 PART 2 전체에 나와요."}, {"term": "3대 업무지구 (CBD · YBD · GBD)", "full": "도심(종로·광화문) · 여의도 · 강남 업무지구", "def": "서울에서 고소득 일자리가 가장 많이 몰린 세 곳이에요. 판교·마곡·구디·가디·반도체 벨트도 주요 일자리로 같이 봐요.", "why": "이 업무지구로 가는 노선이 1티어라는 교통 판단의 기준이에요."}, {"term": "역세권", "full": "", "def": "지하철역을 걸어서 쉽게 갈 수 있는 곳이에요.", "why": "출퇴근이 가장 편해서 교통에서 가장 중요하고, 같은 역세권도 노선 급이 다르다고 해요."}, {"term": "GTX", "full": "수도권광역급행철도", "def": "수도권 외곽과 서울 업무지구를 빠르게 잇는 깊은 지하 급행철도예요.", "why": "출퇴근 시간을 크게 줄이는 '게임 체인저'지만, 역까지 깊어서 먼 지역은 GTX 역세권 위주로 보라고 해요."}, {"term": "교통호재", "full": "", "def": "앞으로 새 노선이나 역이 생길 예정이라는 개발 계획이에요.", "why": "착공 전 노선은 기대하지 말고 '덤·보너스'로만 보라고 해요. 호갱노노 개발호재 탭으로 확인해요."}, {"term": "학군 · 학군지", "full": "", "def": "학교와 학원가 같은 교육 환경이에요. 교육 환경이 좋아 아이 키우는 집이 모이는 동네를 학군지라고 해요. 중학교 학군과 학원가가 가장 중요해요.", "why": "교통만큼 중요한 입지 요소로, 지방은 교통보다 학군을 더 봐야 한다고 해요."}, {"term": "초품아", "full": "초등학교를 품은 아파트", "def": "단지 안이나 바로 옆에 초등학교가 있어 아이가 안전하게 걸어 다닐 수 있는 아파트예요.", "why": "학군 요소로 나오고, 4강에서는 거리보다 큰길을 안 건너는 등굣길이 중요하다고 해요."}, {"term": "학구 (배정 학교)", "full": "", "def": "주소지에 따라 어느 학교에 배정되는지 정해진 구역이에요. 학구도안내서비스나 네이버부동산에서 확인해요.", "why": "한 블럭 차이로 배정 학교가 달라 평당가가 두 배 나는 예시로 나와요."}, {"term": "학교환경위생 정화구역", "full": "", "def": "학교 주변에 유해시설이 못 들어오게 막는 구역이에요. 출입문에서 50m까지 절대보호구역, 경계선에서 200m까지 상대보호구역이고, 유치원·대학은 빠져요.", "why": "학군지 상권이 깨끗하고 살기 좋은 이유로 나와요."}, {"term": "대장 단지", "full": "", "def": "그 지역에서 시세가 가장 높은 아파트예요. 근처에서 입지가 가장 좋은 곳이라는 뜻이에요.", "why": "대장이 왜 비싼지 보며 입지를 공부하고, 못 사면 대장 근처부터 예산에 맞는 단지를 찾으라고 해요(3주차 과제)."}, {"term": "급지 (상급지)", "full": "", "def": "지역을 가격·입지 수준으로 나눈 등급이에요. 더 비싸고 입지가 좋은 곳을 상급지라고 해요.", "why": "분위지도로 급지를 파악하고, 지금 집을 상급지로 가는 계단으로 보라고 해요."}, {"term": "평당가", "full": "", "def": "집값을 평수로 나눈 1평당 가격이에요. 평수가 달라도 단지끼리 비교할 수 있어요.", "why": "호갱노노 분위지도를 평당가 기준으로 봐서 비싼 지역을 찾는 방법으로 나와요."}, {"term": "대지지분 · 용적률", "full": "", "def": "대지지분은 단지 전체 땅에서 한 세대가 가진 몫이고, 용적률은 땅 대비 얼마나 높게(많이) 지었는지예요. 재건축에서는 대지지분은 클수록, 용적률은 낮을수록 좋아요.", "why": "재건축 사업성을 볼 때 나와요. 강의 기준 세대당 대지지분 15평 이상이면 사업성이 있고 최소 12평은 돼야 한다고 해요."}]}, {"lec": 4, "sub": "단지 분석 · 임장 · 계약", "terms": [{"term": "임장", "full": "", "def": "관심 지역·단지에 직접 가서 동선·경사·주변 환경을 눈으로 확인하는 것이에요.", "why": "4강 PART 3 주제로, 지도에선 안 보이는 경사·계단·골목 여관을 현장에서 확인하라고 해요."}, {"term": "손품 · 발품", "full": "", "def": "손품은 앱·사이트로 미리 정보를 찾아보는 것, 발품은 직접 가서 보는 것이에요.", "why": "손품으로 시세·동선을 먼저 조사하고 임장을 가야 더 보인다고 해요."}, {"term": "브역대신평초", "full": "브랜드 · 역세권 · 대단지 · 신축 · 평지 · 초품아", "def": "오르는 아파트 조건 여섯 가지를 줄인 말이에요. 역세권·초품아는 입지, 나머지는 단지에 대한 조건이에요.", "why": "이 중 몇 개를 충족하는지 보라고 하고, 9억 이하라면 역세권부터 챙기라고 해요."}, {"term": "세대당 주차대수", "full": "", "def": "단지 전체 주차 면수를 세대 수로 나눈 값이에요. 네이버부동산 단지정보에서 볼 수 있어요. 강의 기준 1.3대는 돼야 그나마 편해요.", "why": "단지 분석 체크 항목으로, 평일 저녁에 직접 가보라고 해요."}, {"term": "베이 (Bay)", "full": "", "def": "거실 쪽 앞면을 기준으로 해가 드는 방·거실이 몇 칸인지예요. 2베이·3베이·4베이처럼 불러요.", "why": "평면도를 읽고 구조별 가격 차이를 이해하는 기본 개념으로 나와요."}, {"term": "판상형 · 타워형", "full": "", "def": "판상형은 방과 거실이 앞쪽에 한 줄로 늘어선 구조(4베이 등)로 채광·맞통풍이 좋아요. 타워형은 보통 2베이 구조예요.", "why": "4베이 판상형이 가장 인기 있는 구조로 나오고, 장단점을 비교해요."}, {"term": "향", "full": "", "def": "거실 창이 바라보는 방향, 곧 해가 들어오는 방향이에요. 선호 순서는 남향 > 남서·남동 > 서·동 > 북향이에요.", "why": "향 자체보다 '향별 평소 가격 차이'를 알아야 매물이 싼지 비싼지 판단할 수 있다고 해요."}, {"term": "로얄동 · 로얄층", "full": "", "def": "단지에서 가장 선호되는 동과 층이에요. 로얄동은 역·상가 접근성, 조망, 동간거리·향, 학교 거리 등으로 정해지고, 로얄층은 강의 기준 전체 층수의 2/3 위치 이상(탑층 제외)이에요.", "why": "공시가격이나 실거래가가 비싼 동·층으로 쉽게 찾는 법이 나와요."}, {"term": "환금성", "full": "", "def": "팔고 싶을 때 쉽게 팔아 현금으로 바꿀 수 있는 정도예요. 거래량이 많고 하락장에도 거래가 있었던 단지가 환금성이 좋아요.", "why": "6억 전후 첫 집은 갈아타기를 위한 계단이라 환금성을 가장 신경 써야 한다고 해요."}, {"term": "호가 · 실거래가", "full": "", "def": "호가는 집주인이 부르는 희망 가격이고, 실거래가는 실제로 거래된 가격이에요.", "why": "네이버부동산 매물은 호가라서 실거래가와 꼭 같이 보고, 많이 벌어진 매물은 따라가지 말라고 해요."}, {"term": "급매", "full": "", "def": "집주인 사정으로 시세보다 싸게 빨리 내놓은 매물이에요. 네이버부동산 '매매 시세'의 하위 평균가에 가깝거나 낮을수록 급매예요.", "why": "가격 기준을 정해두고 가계약금을 바로 보낼 자금을 준비해야 잡을 수 있다고 해요."}, {"term": "토지거래허가구역", "full": "", "def": "집을 사고팔 때 구청 등의 허가를 먼저 받아야 하는 구역이에요. 이 구역은 실거래가 등록까지 약 2달이 걸려요.", "why": "실거래가만 믿지 말고 부동산에 어디까지 거래됐는지 전화로 확인하라고 하고, 계약 순서(약정금→허가 신청)에도 나와요."}, {"term": "가계약금 · 계약금 · 중도금 · 잔금", "full": "", "def": "집값을 나눠 내는 단계예요. 먼저 가계약금으로 집을 잡고, 계약서를 쓰며 계약금(보통 집값의 10%), 필요하면 중도금, 마지막으로 잔금을 내고 소유권을 넘겨받아요.", "why": "4강 PART 5 매매 순서의 뼈대예요. 중개수수료 조율은 가계약금 보내기 전에 하라고 해요."}, {"term": "배액배상", "full": "", "def": "계약금을 받은 매도인이 마음을 바꿔 계약을 깨고 싶을 때, 받은 계약금의 두 배를 돌려주고 계약을 없던 일로 하는 거예요. 중도금까지 오가고 나면 이렇게 깨기 어려워요.", "why": "상승장에는 배액배상이 나올 수 있어서 중도금을 넣는 경우가 많다고 해요."}, {"term": "등기부등본", "full": "", "def": "집의 주인과 빚(근저당 등)이 적힌 공식 서류로, 갑구·을구로 나뉘어요. 가등기·가압류·가처분처럼 '가'로 시작하는 기록이 있으면 위험한 물건이에요.", "why": "계약 당일 날짜로 떼서 소유자와 권리상 하자를 확인하라고 해요."}]}];
+const KEY = 'naejip_terms_v1';
+const st = (() => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } })();
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const qp = new URLSearchParams(location.search);
+let lec = Math.min(4, Math.max(1, +qp.get('l') || +st.lec || 1)), mode = st.mode || 'pre', opened = {}, Q = null;
+const known = (l, i) => (st.k || {})[l + '-' + i];
+function setKnown(l, i, v){ st.k = st.k || {}; if(st.k[l + '-' + i] === v) delete st.k[l + '-' + i]; else st.k[l + '-' + i] = v; save(); render(); }
+function tabs(){
+  document.getElementById('tabs').innerHTML = DATA.map(d => { const n = d.terms.filter((_, i) => known(d.lec, i) === 'y').length;
+    return `<button class="${d.lec === lec ? 'on' : ''}" onclick="go(${d.lec})">${d.lec}강<small>${n === d.terms.length ? '다 알아요 ✓' : n ? n + '/' + d.terms.length : ''}</small></button>`; }).join('');
+}
+function go(l){ lec = l; st.lec = l; save(); opened = {}; Q = null; render(); window.scrollTo(0, 0); }
+function setMode(m){ mode = m; st.mode = m; save(); opened = {}; Q = null; render(); }
+function render(){
+  tabs();
+  const d = DATA[lec - 1], T = d.terms, ny = T.filter((_, i) => known(lec, i) === 'y').length;
+  let h = `<div class="top"><div class="t">${lec}강 · ${esc(d.sub)}</div><div class="s">용어 ${T.length}개</div>
+    <div class="bar"><i style="width:${Math.round(ny / T.length * 100)}%"></i></div><div class="cnt"><span>알아요 ${ny}개</span><span>${ny === T.length ? '다 알아요!' : '헷갈려요 ' + T.filter((_, i) => known(lec, i) === 'n').length + '개'}</span></div></div>
+    <div class="modes"><button class="${mode === 'pre' ? 'on' : ''}" onclick="setMode('pre')">예습 · 뜻 가리기</button><button class="${mode === 'all' ? 'on' : ''}" onclick="setMode('all')">다 펼쳐 보기</button><button class="${mode === 'quiz' ? 'on' : ''}" onclick="setMode('quiz')">복습 퀴즈</button></div>`;
+  if(mode === 'quiz') h += quiz(d);
+  else {
+    h += `<div class="hint">${mode === 'pre' ? '용어를 보고 뜻을 떠올려 본 뒤 눌러서 확인해요.' : '강의 들으면서 옆에 켜 두고 보세요.'}</div><div class="list">`;
+    T.forEach((t, i) => {
+      const k = known(lec, i), show = mode === 'all' || opened[i];
+      h += `<div class="card${k === 'y' ? ' known' : ''}"><div class="hd" onclick="opened[${i}]=!opened[${i}];render()"><span class="no">${String(i + 1).padStart(2, '0')}</span>
+        <div class="tm"><b>${esc(t.term)}</b>${k ? `<span class="mark ${k}">${k === 'y' ? '알아요' : '헷갈려요'}</span>` : ''}${t.full ? `<span>${esc(t.full)}</span>` : ''}</div>
+        ${mode === 'pre' ? `<span class="tog">${show ? '접기 ▴' : '뜻 보기 ▾'}</span>` : ''}</div>
+        ${show ? `<div class="bd"><div class="df">${esc(t.def)}</div><div class="wy"><em>강의에선</em> ${esc(t.why)}</div>
+        <div class="kn"><button class="y${k === 'y' ? ' on' : ''}" onclick="setKnown(${lec},${i},'y')">알아요</button><button class="n${k === 'n' ? ' on' : ''}" onclick="setKnown(${lec},${i},'n')">헷갈려요</button></div></div>` : ''}</div>`;
+    });
+    h += `</div>`;
+  }
+  document.getElementById('app').innerHTML = h;
+}
+// 복습 퀴즈 — 뜻을 보고 용어 4개 중 고르기. 헷갈려요 표시한 것부터
+const shuffle = a => { a = a.slice(); for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const blank = (t) => { let s = t.def; t.term.split(/\s*[·(),]\s*|\s+/).filter(w => w.length > 1).forEach(w => { s = s.split(w).join('○○'); }); return s; };
+function newQuiz(d){
+  const idx = d.terms.map((_, i) => i), weak = shuffle(idx.filter(i => known(lec, i) === 'n')), rest = shuffle(idx.filter(i => known(lec, i) !== 'n'));
+  Q = {order: weak.concat(rest).slice(0, 10), at: 0, right: 0, pick: null, wrong: []};
+}
+function quiz(d){
+  if(!Q) newQuiz(d);
+  if(Q.at >= Q.order.length){
+    return `<div class="quiz"><div class="qbox done"><b>${Q.right} / ${Q.order.length}</b><div style="font-size:14px;color:var(--text-md);margin-top:6px">${Q.right === Q.order.length ? '다 맞혔어요! 강의 내용이 잘 남아 있어요.' : '틀린 건 헷갈려요로 표시해 뒀어요. 다음 퀴즈에서 먼저 나와요.'}</div>
+      ${Q.wrong.length ? `<div style="text-align:left;margin-top:14px;font-size:13.5px">${Q.wrong.map(i => `<div style="margin-top:6px"><b>${esc(d.terms[i].term)}</b> · <span style="color:var(--text-md)">${esc(d.terms[i].def)}</span></div>`).join('')}</div>` : ''}
+      <button class="btn" onclick="Q=null;render()">한 번 더</button><button class="btn sub" onclick="setMode('pre')">용어 카드로</button></div></div>`;
+  }
+  const i = Q.order[Q.at], t = d.terms[i];
+  if(!Q.ch) Q.ch = shuffle([i].concat(shuffle(d.terms.map((_, j) => j).filter(j => j !== i)).slice(0, 3)));
+  return `<div class="quiz"><div class="qbox"><div class="qn">${Q.at + 1} / ${Q.order.length} · 이 설명은 어떤 용어일까요?</div><div class="qd">${esc(blank(t))}</div>
+    <div class="ch">${Q.ch.map(j => `<button class="${Q.pick == null ? '' : j === i ? 'ok' : j === Q.pick ? 'bad' : ''}" onclick="answer(${j})">${esc(d.terms[j].term)}</button>`).join('')}</div>
+    ${Q.pick != null ? `<div class="fb"><b style="color:${Q.pick === i ? 'var(--ok)' : 'var(--miss)'}">${Q.pick === i ? '맞았어요!' : '아쉬워요.'}</b> ${esc(t.why)}</div><button class="btn" onclick="next()">${Q.at + 1 === Q.order.length ? '결과 보기' : '다음 문제'}</button>` : ''}</div></div>`;
+}
+function answer(j){ if(Q.pick != null) return; const i = Q.order[Q.at]; Q.pick = j; st.k = st.k || {};
+  if(j === i){ Q.right++; if(st.k[lec + '-' + i] !== 'n') st.k[lec + '-' + i] = 'y'; } else { Q.wrong.push(i); st.k[lec + '-' + i] = 'n'; } save(); render(); }
+function next(){ Q.at++; Q.pick = null; Q.ch = null; render(); }
+render();
+</script>
+</body></html>
