@@ -941,7 +941,7 @@ function render(){
   // 운영진 로그인 칸은 과제 데이터 없이 그린다 (로그인 전엔 DATA가 비어 있다)
   if(view==='admin' || (view==='ops' && !ADMIN)){ if(bn) bn.innerHTML=''; el.innerHTML=adminLogin(); return; }
   if(locked){ if(bn) bn.innerHTML=''; el.innerHTML=gateView(); return; }
-  if(bn) bn.innerHTML=liveCard()+readBanner()+filesBanner()+(DATA?banner():'');
+  if(bn) bn.innerHTML=liveCard()+filesBanner()   /* 11/30 결영: 독서 챌린지 배너 내림 */+(DATA?banner():'');
   if(!DATA){ el.innerHTML='<div class="state">과제 정보를 불러오지 못했어요.<br>잠시 뒤에 새로고침해 주세요.</div>'; return; }
   el.innerHTML = view==='ex'?exView(exm[1],+exm[2]) : view==='write'?writeView(wrm[1],+wrm[2]) : view==='home'?homeView() : view==='qa'?qaView() : view==='files'?filesView() : view==='mine'?mineView() : view==='admin'?adminLogin() : view==='ops'?opsView() : view==='coach'?coachView() : view==='vod'?vodView() : trackView(view);
 }
@@ -1684,9 +1684,6 @@ function trackView(k){
   let h=`<nav class="subtabs" aria-label="과제 과정">${[['read','독서'],['money','돈관리'],['sns','SNS'],['house','내집마련']].map(([x,n])=>`<a href="#${x}" class="${x===k?'on':''}">${n}</a>`).join('')}</nav>`;
   h+=`<section class="sec"><span class="eyebrow">과정별 바로가기</span><div class="h1">${tr.name}</div><div class="body1">${tr.desc}</div>`;
   if(k==='read') h+=`<a class="card" href="${BOOK.url}" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit"><span class="lb">${COHORT}기 책</span><div class="nm">${esc(BOOK.title)}</div><div class="ds">${esc(BOOK.sub)}</div><div style="margin-top:8px;font-size:13px;font-weight:700;color:var(--acc)">예스24에서 사기 ›</div></a>`;
-  // 11/29 결영: 내집마련 강의 전 필수 용어 예복습 (기수 공용 페이지 ../terms/naejip.html, 탭은 다가오는 강의)
-  if(k==='house'){ const lw=Math.min(4,Math.max(1,cw&&now>kst(W(cw).open)+864e5?cw+1:cw||1));
-    h+=`<a class="card" href="../terms/naejip.html?l=${lw}" style="display:block;text-decoration:none;color:inherit"><span class="lb">강의 전 예습 · 듣고 나서 복습</span><div class="nm">내집마련 필수 용어 60개</div><div class="ds">강의마다 15개 · 뜻 가리고 떠올리기 · 복습 퀴즈</div><div style="margin-top:8px;font-size:13px;font-weight:700;color:var(--acc)">${lw}강 용어 보기 ›</div></a>`; }
   h+=`<div style="margin-top:18px">`;
   WEEKS.forEach(w=>{
     const t=TASKS[k][w.n], id=`exT-${k}-${w.n}`, open=now>=kst(w.open), isCur=w.n===cw, [,m,d]=w.due.split('-').map(Number);
