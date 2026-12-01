@@ -809,9 +809,23 @@ function warm(){ if(API && !DEMO) rpc({action:'warm'}).catch(()=>{}); }
 function cached(){ try{ return JSON.parse(localStorage.getItem('ot'+COHORT+'pub')||'null'); }catch(e){ return null; } }
 function keep(d){ try{ localStorage.setItem('ot'+COHORT+'pub', JSON.stringify({subs:d.subs,mvp:d.mvp,qa:d.qa,files:d.files})); }catch(e){} }
 // 강의 다시보기 링크 — 공개 데이터엔 없다. 로그인한 부부(내 과제 탭 비밀번호)와 결영님 화면에서만 받는다 (10/18, 결제 안 한 사람이 못 보게)
-function liveLinks(){
+function rawLinks(){
   if(DATA && DATA.links && Object.keys(DATA.links).length) return DATA.links;
   try{ return JSON.parse(localStorage.getItem('ot'+COHORT+'links')||sessionStorage.getItem('ot'+COHORT+'links')||'null')||{}; }catch(e){ return {}; }
+}
+// 12/1 결영: 녹화본 링크를 강의 전에 미리 넣어도, 강의 날 밤 10시 반(KST)까지는 라이브(미트) 입장 링크를 보여주고 그 뒤에 녹화본으로 바뀐다
+const REC_OPEN_MIN = 22*60+30;
+function liveLinks(){
+  const L=rawLinks(), keys=Object.keys(L); if(!keys.length) return L;
+  const meet=keys.map(k=>L[k]).find(u=>/meet\.google\.com/.test(u||'')); if(!meet) return L;
+  const yr=String((WEEKS[0]&&WEEKS[0].open)||'2026').slice(0,4), now=NOW(); let out=null;
+  lectures().forEach(x=>{
+    const u=L[x.k]; if(!u || /meet\.google\.com/.test(u) || !x.d) return;
+    const [m,d]=String(x.d).split('/').map(Number); if(!m||!d) return;
+    const open=kst(`${yr}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`)+REC_OPEN_MIN*6e4;
+    if(now<open){ out=out||Object.assign({},L); out[x.k]=meet; }
+  });
+  return out||L;
 }
 function keepLinks(l){ try{ localStorage.removeItem('ot'+COHORT+'links'); sessionStorage.removeItem('ot'+COHORT+'links'); if(l && getMine()) (mineKeep?localStorage:sessionStorage).setItem('ot'+COHORT+'links',JSON.stringify(l)); }catch(e){} }
 const hasLinks = () => !!liveLinks()['0|OT'];
