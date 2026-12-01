@@ -183,6 +183,17 @@ body[data-locked="1"] #menu,body[data-locked="1"] footer{display:none}
 .mvp .fld .k{display:block;font-size:12px;font-weight:700;color:var(--acc);margin-bottom:3px}
 .mvp .fld .v{font-size:14.5px;line-height:1.75;color:var(--text-md);word-break:keep-all;overflow-wrap:anywhere}
 .mvp .fld .v p+p{margin-top:8px}
+/* 12/1 결영 '가독성 너무 안 좋다': 칸 이름(작은 라벨) · 소제목(굵게) · 남편/아내 줄(이름표+내용) · 문단 */
+.mvp .bd{font-size:14.5px;line-height:1.7;color:var(--text);word-break:keep-all;overflow-wrap:anywhere}
+.mvp .bd .bs{font-size:12px;font-weight:700;color:var(--text-lt);margin-top:16px}
+.mvp .bd .bh{font-size:15px;font-weight:800;color:var(--acc);margin-top:16px;margin-bottom:6px}
+.mvp .bd>:first-child{margin-top:0}
+.mvp .bd .bs+.bh{margin-top:6px}
+.mvp .bd .br{display:flex;gap:10px;align-items:flex-start;margin-top:6px}
+.mvp .bd .bk{flex:none;min-width:2.9em;text-align:center;font-size:11.5px;font-weight:700;color:var(--acc);background:var(--acc-soft);border-radius:5px;padding:2px 6px;margin-top:2px;line-height:1.5}
+.mvp .bd .bv{flex:1;min-width:0}
+.mvp .bd .bp{margin-top:6px}
+.mvp .bd .bp p+p{margin-top:8px}
 .mvp .lnk{display:inline-block;margin-top:10px;font-size:13px;font-weight:600;color:var(--acc)}
 .mvp .more{margin-top:12px;padding:11px;font-size:13.5px}
 .mvp-empty{font-size:14px;line-height:1.75;color:var(--text-md);margin-top:10px}
@@ -900,6 +911,42 @@ function parasHtml(v){
     return `<p>${out}</p>`;
   }).join('');
 }
+// MVP 본문을 줄 단위로 — '칸 이름 :'(긴 이름)은 작은 라벨, '남편 : …'처럼 짧은 이름은 이름표 줄,
+//   콜론 없는 짧은 줄 뒤에 이름표 줄이 오거나 '1. …'이면 소제목, 나머지는 문단
+const KV_RE=/^([^:\n]{1,24}?)\s*:\s*(.*)$/;
+function bodyHtml(body){
+  const lines=String(body||'').replace(/\r/g,'').split('\n');
+  let h='', para=[];
+  const flush=()=>{ const t=para.join('\n').trim(); if(t) h+=`<div class="bp">${parasHtml(t)}</div>`; para=[]; };
+  lines.forEach((raw,i)=>{
+    const t=raw.trim();
+    if(!t){ para.push(''); return; }
+    const m=t.match(KV_RE);
+    if(m && !/^https?$/i.test(m[1].trim()) && !/[\/.]/.test(m[1])){
+      const k=m[1].trim(), v=m[2].trim();
+      if(META_K.test(k)) return;
+      flush();
+      if(k.length<=6 && v){ h+=`<div class="br"><span class="bk">${esc(k)}</span><span class="bv">${esc(v)}</span></div>`; return; }
+      h+=`<div class="bs">${esc(k)}</div>`; if(v) para.push(v); return;
+    }
+    const next=(lines.slice(i+1).find(x=>x.trim())||'').trim();
+    const nextKV=/^[^:\n]{1,6}\s*:\s*\S/.test(next);
+    if(t.length<=22 && !/[.!?…~]$|[다요음함죠네]$/.test(t) && (nextKV || /^\d+\s*[.)]/.test(t) || /^\d+\s*[.)]/.test(next))){ flush(); h+=`<div class="bh">${esc(t)}</div>`; return; }
+    para.push(t);
+  });
+  flush();
+  return `<div class="bd">${h}</div>`;
+}
+// 한 줄 요약 후보 — 칸 첫 문장이 '처음 알게된 것'처럼 소제목뿐이면, 본문에서 12자 넘는 첫 내용 줄을 쓴다
+function quoteOf(body, F){
+  const f=firstLine(F); if(f.length>=12) return f;
+  for(const raw of String(body||'').split('\n')){
+    let t=raw.trim(); const m=t.match(KV_RE);
+    if(m){ if(META_K.test(m[1])) continue; t=m[2].trim(); }
+    if(t.length>=12) return t.length>80?t.slice(0,78)+'…':t;
+  }
+  return f;
+}
 function firstLine(F){
   const v=(F[0]&&F[0].v||'').replace(/\s+/g,' ').trim();
   const s=(v.match(/^.+?[.!?](\s|$)|^.+?(다|요)\.?(\s|$)/)||[v])[0].trim();
@@ -974,12 +1021,12 @@ function homeView(){
     const t=parseTask(m.task), tn=t?TRACKS[t.track].name:'과제', task=t&&TASKS[t.track][t.week]?TASKS[t.track][t.week].name:m.task;
     // '어떤 강의를 들었나요?' 같은 짧은 안내 칸은 본문·인용에서 빼고 태그 뒤에 붙인다
     const all=fieldsOf(m.body), meta=all.filter(f=>META_K.test(f.k)), F=all.filter(f=>!META_K.test(f.k));
-    const quote=m.quote||firstLine(F);
+    const quote=m.quote||quoteOf(m.body,F);
     const long=String(m.body||'').length>160;
     const tagTx=`${t?wkName(t.week)+' · ':''}${tn}${t&&t.track!=='live'&&task&&String(task).indexOf(tn)<0?' · '+task:''}${meta.length?' · '+meta[0].v:''}`;
     h+=`<div class="mvp${long?'':' open'}" id="mvp${i}"><div class="who"><span class="tag">${esc(tagTx)}</span><span><b>${esc(m.h)}</b>${m.who?' · '+esc(m.who):''}</span></div>
       <div class="qt" style="margin-top:12px">${esc(quote)}</div>${m.quote?`<div class="pick">결영님이 고른 한마디</div>`:''}
-      <div class="body">${F.map(f=>`<div class="fld${f.k&&f.v.length<=24&&f.v.indexOf(String.fromCharCode(10))<0?' s':''}">${f.k?`<span class="k">${esc(f.k)}</span>`:''}<div class="v">${parasHtml(f.v)}</div></div>`).join('')}</div>
+      <div class="body">${bodyHtml(m.body)}</div>
       ${m.link?`<a class="lnk" href="${esc(m.link)}" target="_blank" rel="noopener">게시물 보기 ›</a>`:''}
       ${long?`<button class="more" onclick="const c=this.parentNode;c.classList.toggle('open');this.innerHTML=c.classList.contains('open')?'접기 '+chev(true):'전체 읽기 '+chev(false)">전체 읽기 ${chev(false)}</button>`:''}</div>`;
   });
