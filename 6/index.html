@@ -1999,7 +1999,9 @@ function mineView(){
   if(!rows.length) h+=`<div class="empty">아직 낸 과제가 없어요</div>`;
   rows.forEach(r=>{
     const t=parseTask(r.task), name=t&&TASKS[t.track][t.week]?(t.week?`${t.week}주차 ${TRACKS[t.track].name} · ${TASKS[t.track][t.week].name}`:TASKS[t.track][0].name):r.task, lv=t&&t.track==='live'&&t.week?liveOf(r):'';
-    h+=`<div class="mrow"><div class="t">${esc(name)}${lv?` · ${esc(lv)}`:''}</div><div class="m">${fmtD(r.at)} 제출${r.who?' · '+esc(r.who):''}</div>
+    // 12/4 결영: 계정 두 개로 방향성 체크를 낸 부부 — 어느 계정 피드백인지 제목에 @계정
+    const ac=/방향성/.test(r.task)?((String(r.body||'').match(/instagram\.com\/([A-Za-z0-9_.]+)/)||[])[1]||''):'';
+    h+=`<div class="mrow"><div class="t">${esc(name)}${lv?` · ${esc(lv)}`:''}${ac&&!/^(reel|p|stories)$/.test(ac)?` · @${esc(ac)}`:''}</div><div class="m">${fmtD(r.at)} 제출${r.who?' · '+esc(r.who):''}</div>
       <details><summary>내가 쓴 글 보기</summary><pre>${esc(r.body)}</pre>${r.link?`<a href="${esc(r.link)}" target="_blank" rel="noopener" style="font-size:12.5px;color:var(--acc)">게시물 ›</a>`:''}</details>
       ${r.feedback?`<div class="fb"><b>${esc(r.feedbackBy||'결영이네')}의 피드백</b>${esc(r.feedback)}</div>`:`<div class="fb wait">피드백을 준비하고 있어요</div>`}
       ${r.q?`<div class="fb" style="background:var(--bg)"><b>질문</b>${esc(r.q)}${r.answer?`<b style="margin-top:8px">답</b>${esc(r.answer)}`:''}</div>`:''}</div>`;
