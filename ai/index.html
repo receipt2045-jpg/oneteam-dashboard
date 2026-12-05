@@ -84,14 +84,26 @@ h1{margin:0 0 28px;font-size:36px;line-height:1.28;font-weight:900;letter-spacin
 .faq .fq{font-size:17px;font-weight:800;margin-bottom:8px}
 .faq .fa{font-size:16px;line-height:1.7;color:#3A4256}
 .small{margin:0 0 8px;font-size:13px;line-height:1.7;color:#7A8296}
+.hero{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:min(100svh,860px)}
+.hint{position:absolute;left:0;right:0;bottom:28px;text-align:center;font-size:14px;font-weight:700;color:#8A92A6}
+.hint i{display:block;width:14px;height:14px;margin:10px auto 0;border-right:2.5px solid #D6336C;border-bottom:2.5px solid #D6336C;transform:rotate(45deg)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+@keyframes rv{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){
+.hint{animation:bob 1.6s ease-in-out infinite}
+@supports (animation-timeline:view()){
+.sec:not(.hero)>*,.sec:not(.hero)>.in>*{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+}
+}
 </style>
 </head>
 <body>
 <div class="pg">
 
 <!-- 1 히어로 -->
-<div class="sec" style="padding-top: 80px; padding-bottom: 0">
+<div class="sec hero" style="padding-top: 0; padding-bottom: 72px">
 <h1 class="rect" style="margin: 0; text-align: center; letter-spacing: -0.035em; line-height: 1.18"><span style="display: block; white-space: nowrap; font-size: calc((min(100vw, 460px) - 48px) * 0.0996)">영상 편집, 인스타툰 작업에</span><span style="display: block; white-space: nowrap; font-size: calc((min(100vw, 460px) - 48px) * 0.1194)"><span class="mk">15분 이상</span> 쓰지 마세요</span></h1>
+<p class="hint">아래로 내려 보세요<i></i></p>
 </div>
 
 <!-- 1-2 예전 히어로 -->
