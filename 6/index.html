@@ -1806,7 +1806,7 @@ const bannerFile = () => FILES_OF().find(f=>f.id===BANNER_FILE) || null;
 function filesBanner(){
   const f=bannerFile(); if(!f || view==='files') return '';
   try{ if(localStorage.getItem('ot'+COHORT+'file_seen')===f.id) return ''; }catch(e){}
-  return `<div class="newfile"><a href="${esc(f.file)}" target="_blank" rel="noopener" onclick="seenFile()"><span class="ic">🎁</span><span class="tx"><b>먼저 보세요 · ${esc(f.title)}</b><small>${esc(f.desc)}</small></span><span class="go">받기 ›</span></a><button onclick="seenFile();render()" aria-label="닫기">✕</button></div>`;
+  return `<div class="newfile"><a href="${esc(f.file)}" target="_blank" rel="noopener" onclick="seenFile()"><span class="ic">🎁</span><span class="tx"><b>새로운 자료 · ${esc(f.title)}</b><small>${esc(f.desc)}</small></span><span class="go">받기 ›</span></a><button onclick="seenFile();render()" aria-label="닫기">✕</button></div>`;
 }
 // 11/23 결영: 독서 챌린지(졸업생·외부와 같은 톡방) 배너 — 누르면 자세히 보기, 12/21 지나면 저절로 안 뜸
 const READ_TALK = 'https://open.kakao.com/o/gQhC9kYi';
