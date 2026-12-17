@@ -1814,7 +1814,7 @@ const READ_TALK = 'https://open.kakao.com/o/gQhC9kYi';
 function reviewBanner(){
   if(new Date() > new Date('2026-12-29T00:00:00+09:00')) return '';
   try{ if(localStorage.getItem('ot'+COHORT+'review_seen')==='1') return ''; }catch(e){}
-  return `<div class="newfile"><a href="#" onclick="openReview();return false"><span class="ic">🎬</span><span class="tx"><b>후기 이벤트 · 릴스나 블로그 하나로</b><small>원팀 후기 남기면 세 부부께 선물 · 12/28(월)까지</small></span><span class="go">자세히 ›</span></a><button onclick="seenReview();render()" aria-label="닫기">✕</button></div>`;
+  return `<div class="newfile"><a href="#" onclick="openReview();return false"><span class="ic">🎬</span><span class="tx"><b>후기 이벤트 · 릴스나 블로그 하나로</b><small>최다 조회수 10만 원 · 릴스·블로그 상 5만 원 · 12/28(월)까지</small></span><span class="go">자세히 ›</span></a><button onclick="seenReview();render()" aria-label="닫기">✕</button></div>`;
 }
 function seenReview(){ try{ localStorage.setItem('ot'+COHORT+'review_seen','1'); }catch(e){} }
 function closeReview(){ const m=document.getElementById('rvm'); if(m) m.remove(); }
@@ -1831,7 +1831,7 @@ function openReview(){
     <h4>글 끝에 이 한 줄</h4>
     <div style="background:#FFF6CC;border-radius:10px;padding:10px 12px;font-size:13px;margin-top:6px">통장은 따로, 돈관리는 함께 하는 부부 모임 「원팀 프로젝트」 · 다음 기수 안내 moabuli.com/oneteam</div>
     <h4>상은 세 개예요</h4>
-    <ul><li><b>최다 조회수 상</b> 릴스·블로그 통틀어 마감 때 조회수가 가장 많은 후기</li><li><b>릴스 상</b> 가장 잘 만든 릴스 후기</li><li><b>블로그 상</b> 가장 잘 쓴 블로그 후기</li></ul>
+    <ul><li><b>최다 조회수 상 · 10만 원</b> 릴스·블로그 통틀어 마감 때 조회수가 가장 많은 후기</li><li><b>릴스 상 · 5만 원</b> 가장 잘 만든 릴스 후기</li><li><b>블로그 상 · 5만 원</b> 가장 잘 쓴 블로그 후기</li></ul>
     <p style="font-size:13px;color:#6B7280">발표는 마감 뒤 과제방과 톡방에서 해요.</p>
     <h4>올린 다음</h4>
     <p>원팀 톡방에 <b>[후기] 부부 이름 + 링크</b>를 남겨 주세요. 블로그는 조회수가 밖에서 안 보여서, 마감 때 조회수 화면 캡처도 같이 받아요.</p>
