@@ -1007,7 +1007,7 @@ function render(){
   // 운영진 로그인 칸은 과제 데이터 없이 그린다 (로그인 전엔 DATA가 비어 있다)
   if(view==='admin' || (view==='ops' && !ADMIN)){ if(bn) bn.innerHTML=''; el.innerHTML=adminLogin(); return; }
   if(locked){ if(bn) bn.innerHTML=''; el.innerHTML=gateView(); return; }
-  if(bn) bn.innerHTML=liveCard()+filesBanner()   /* 11/30 결영: 독서 챌린지 배너 내림 */+(DATA?banner():'');
+  if(bn) bn.innerHTML=liveCard()+reviewBanner()+filesBanner()   /* 11/30 결영: 독서 챌린지 배너 내림 */+(DATA?banner():'');
   if(!DATA){ el.innerHTML='<div class="state">과제 정보를 불러오지 못했어요.<br>잠시 뒤에 새로고침해 주세요.</div>'; return; }
   el.innerHTML = view==='ex'?exView(exm[1],+exm[2]) : view==='write'?writeView(wrm[1],+wrm[2]) : view==='home'?homeView() : view==='qa'?qaView() : view==='files'?filesView() : view==='mine'?mineView() : view==='admin'?adminLogin() : view==='ops'?opsView() : view==='coach'?coachView() : view==='vod'?vodView() : trackView(view);
 }
@@ -1810,6 +1810,39 @@ function filesBanner(){
 }
 // 11/23 결영: 독서 챌린지(졸업생·외부와 같은 톡방) 배너 — 누르면 자세히 보기, 12/21 지나면 저절로 안 뜸
 const READ_TALK = 'https://open.kakao.com/o/gQhC9kYi';
+// 12/18 결영: 후기 이벤트 — 릴스나 블로그 하나, 상 3개(최다 조회수·블로그·릴스). 12/28 23:59 마감, 지나면 저절로 안 뜸
+function reviewBanner(){
+  if(new Date() > new Date('2026-12-29T00:00:00+09:00')) return '';
+  try{ if(localStorage.getItem('ot'+COHORT+'review_seen')==='1') return ''; }catch(e){}
+  return `<div class="newfile"><a href="#" onclick="openReview();return false"><span class="ic">🎬</span><span class="tx"><b>후기 이벤트 · 릴스나 블로그 하나로</b><small>원팀 후기 남기면 세 부부께 선물 · 12/28(월)까지</small></span><span class="go">자세히 ›</span></a><button onclick="seenReview();render()" aria-label="닫기">✕</button></div>`;
+}
+function seenReview(){ try{ localStorage.setItem('ot'+COHORT+'review_seen','1'); }catch(e){} }
+function closeReview(){ const m=document.getElementById('rvm'); if(m) m.remove(); }
+function openReview(){
+  closeReview();
+  const d=document.createElement('div'); d.className='rdm'; d.id='rvm';
+  d.onclick=e=>{ if(e.target===d) closeReview(); };
+  d.innerHTML=`<div class="box">
+    <h3>🎬 원팀 후기 이벤트</h3>
+    <div class="sub">~ 12/28(월) 23:59 · 릴스나 블로그 중 하나</div>
+    <p>4주 동안 과제를 하나하나 읽으면서, 돈 얘기만 꺼내도 어색하던 부부가 같은 표를 놓고 숫자를 맞춰 가는 걸 봤어요. 그 변화를 다음에 올 부부들도 볼 수 있게 남겨 주세요. 원팀에서 뭘 해 봤고, 우리 집 돈관리가 어떻게 달라졌는지 솔직하게요.</p>
+    <h4>하나만 골라요</h4>
+    <ul><li><b>릴스</b> 30~60초. 원팀 전 우리 집 돈 얘기 → 해 본 과제 → 달라진 점 순서로. 끝에 원팀 소개 한 줄과 @we_receipt_ 태그</li><li><b>블로그</b> 신청 전 고민 → 4주 동안 한 과제 → 달라진 점 → 이런 부부에게 추천해요. 사진이나 캡처 2장 이상</li></ul>
+    <h4>글 끝에 이 한 줄</h4>
+    <div style="background:#FFF6CC;border-radius:10px;padding:10px 12px;font-size:13px;margin-top:6px">통장은 따로, 돈관리는 함께 하는 부부 모임 「원팀 프로젝트」 · 다음 기수 안내 moabuli.com/oneteam</div>
+    <h4>상은 세 개예요</h4>
+    <ul><li><b>최다 조회수 상</b> 릴스·블로그 통틀어 마감 때 조회수가 가장 많은 후기</li><li><b>릴스 상</b> 가장 잘 만든 릴스 후기</li><li><b>블로그 상</b> 가장 잘 쓴 블로그 후기</li></ul>
+    <p style="font-size:13px;color:#6B7280">발표는 마감 뒤 과제방과 톡방에서 해요.</p>
+    <h4>올린 다음</h4>
+    <p>원팀 톡방에 <b>[후기] 부부 이름 + 링크</b>를 남겨 주세요. 블로그는 조회수가 밖에서 안 보여서, 마감 때 조회수 화면 캡처도 같이 받아요.</p>
+    <div style="background:#FFF6CC;border-radius:10px;padding:10px 12px;font-size:13px;margin-top:6px">[후기] ○○부부 https://…</div>
+    <h4>꼭 봐주세요</h4>
+    <ul><li>계정이나 글은 전체 공개로</li><li>다른 부부 이름·금액은 허락받고 써 주세요</li><li>종목을 사라·팔라는 얘기는 하지 않아요</li></ul>
+    <a class="cta" href="https://moabuli.com/oneteam/" target="_blank" rel="noopener">원팀 소개 페이지 보기 ›</a>
+    <button class="close" onclick="closeReview()">닫기</button>
+  </div>`;
+  document.body.appendChild(d);
+}
 function readBanner(){
   if(new Date() > new Date('2026-12-22T00:00:00+09:00')) return '';
   try{ if(localStorage.getItem('ot'+COHORT+'read_seen')==='1') return ''; }catch(e){}
