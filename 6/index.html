@@ -581,6 +581,7 @@ body[data-v=write] #banner,body[data-v=coach] #banner{display:none!important}
       <a href="#read" data-v="tasks">과제</a>
       <a href="#files" data-v="files">자료실</a>
       <a href="#qa" data-v="qa">Q&amp;A</a>
+      <a href="#review" data-v="review">후기</a>
       
     </nav>
   </div>
@@ -992,7 +993,7 @@ function crown(h, wk){
 let view='home', boardMode='week', boardAll=false, openDetail=null;
 function render(){
   const v=(location.hash||'#home').slice(1), exm=v.match(/^ex\/(read|money|house|sns|live)\/(\d)$/), wrm=v.match(/^write\/(house)\/(\d)$/);
-  view=exm?'ex':wrm?'write':['home','read','money','house','sns','qa','files','mine','admin','grad','ops','coach','vod'].includes(v)?v:'home';
+  view=exm?'ex':wrm?'write':['home','read','money','house','sns','qa','files','mine','admin','grad','ops','coach','vod','review'].includes(v)?v:'home';
   let tab=exm?(exm[1]==='live'?'home':exm[1]):wrm?wrm[1]:view;
   if(['read','money','house','sns'].includes(tab)) tab='tasks';   // 11/17 결영: 과정 넷은 '과제' 아래 하위 메뉴로
   document.querySelectorAll('#menu a').forEach(a=>a.classList.toggle('on',a.dataset.v===tab));
@@ -1009,7 +1010,7 @@ function render(){
   if(locked){ if(bn) bn.innerHTML=''; el.innerHTML=gateView(); return; }
   if(bn) bn.innerHTML=liveCard()+reviewBanner()+filesBanner()   /* 11/30 결영: 독서 챌린지 배너 내림 */+(DATA?banner():'');
   if(!DATA){ el.innerHTML='<div class="state">과제 정보를 불러오지 못했어요.<br>잠시 뒤에 새로고침해 주세요.</div>'; return; }
-  el.innerHTML = view==='ex'?exView(exm[1],+exm[2]) : view==='write'?writeView(wrm[1],+wrm[2]) : view==='home'?homeView() : view==='qa'?qaView() : view==='files'?filesView() : view==='mine'?mineView() : view==='admin'?adminLogin() : view==='ops'?opsView() : view==='coach'?coachView() : view==='vod'?vodView() : trackView(view);
+  el.innerHTML = view==='ex'?exView(exm[1],+exm[2]) : view==='write'?writeView(wrm[1],+wrm[2]) : view==='home'?homeView() : view==='qa'?qaView() : view==='files'?filesView() : view==='mine'?mineView() : view==='admin'?adminLogin() : view==='ops'?opsView() : view==='coach'?coachView() : view==='vod'?vodView() : view==='review'?reviewView() : trackView(view);
 }
 
 // 5기 (첫 화면): MVP → 부부 진행판
@@ -1822,26 +1823,92 @@ function openReview(){
   closeReview();
   const d=document.createElement('div'); d.className='rdm'; d.id='rvm';
   d.onclick=e=>{ if(e.target===d) closeReview(); };
+  const ex=n=>`<img src="../files/fe63f44fcca5/review_ex${n}.jpg" alt="원팀 후기 예시 ${n}" loading="lazy" style="display:block;width:100%;border:1px solid #E5E7EB;border-radius:10px;margin-top:8px">`;
   d.innerHTML=`<div class="box">
     <h3>🎬 원팀 후기 이벤트</h3>
     <div class="sub">~ 12/28(월) 23:59 · 릴스나 블로그 중 하나</div>
-    <p>4주 동안 과제를 하나하나 읽으면서, 돈 얘기만 꺼내도 어색하던 부부가 같은 표를 놓고 숫자를 맞춰 가는 걸 봤어요. 그 변화를 다음에 올 부부들도 볼 수 있게 남겨 주세요. 원팀에서 뭘 해 봤고, 우리 집 돈관리가 어떻게 달라졌는지 솔직하게요.</p>
+    <p>4주 동안 부부가 함께 어떤 변화를 겪었는지 이야기해 주세요.</p>
     <h4>하나만 골라요</h4>
     <ul><li><b>릴스</b> 30~60초. 원팀 전 우리 집 돈 얘기 → 해 본 과제 → 달라진 점 순서로. 끝에 원팀 소개 한 줄과 @we_receipt_ 태그</li><li><b>블로그</b> 신청 전 고민 → 4주 동안 한 과제 → 달라진 점 → 이런 부부에게 추천해요. 사진이나 캡처 2장 이상</li></ul>
-    <h4>글 끝에 이 한 줄</h4>
+    <h4>캡션·글 끝에 이 한 줄</h4>
     <div style="background:#FFF6CC;border-radius:10px;padding:10px 12px;font-size:13px;margin-top:6px">통장은 따로, 돈관리는 함께 하는 부부 모임 「원팀 프로젝트」 · 다음 기수 안내 moabuli.com/oneteam</div>
     <h4>상은 세 개예요</h4>
     <ul><li><b>최다 조회수 상 · 10만 원</b> 릴스·블로그 통틀어 마감 때 조회수가 가장 많은 후기</li><li><b>릴스 상 · 5만 원</b> 가장 잘 만든 릴스 후기</li><li><b>블로그 상 · 5만 원</b> 가장 잘 쓴 블로그 후기</li></ul>
-    <p style="font-size:13px;color:#6B7280">발표는 마감 뒤 과제방과 톡방에서 해요.</p>
-    <h4>올린 다음</h4>
-    <p>원팀 톡방에 <b>[후기] 부부 이름 + 링크</b>를 남겨 주세요. 블로그는 조회수가 밖에서 안 보여서, 마감 때 조회수 화면 캡처도 같이 받아요.</p>
-    <div style="background:#FFF6CC;border-radius:10px;padding:10px 12px;font-size:13px;margin-top:6px">[후기] ○○부부 https://…</div>
+    <p style="font-size:13px;color:#6B7280">발표는 마감 뒤 과제방에서 해요.</p>
+    <h4>먼저 남겨 주신 후기</h4>
+    <p style="font-size:13px;color:#6B7280">지난 기수 부부들이 남긴 후기예요. 이런 이야기를 릴스나 블로그로 풀어 주시면 돼요.</p>
+    ${ex(1)}${ex(2)}${ex(3)}
+    <h4>올리고 나서</h4>
+    <p>과제방 <b>「후기」</b> 메뉴에서 릴스·블로그를 고르고 링크를 붙여 넣어 주세요. 마감 날엔 그 칸에 조회수를 숫자로 적어 주세요. 블로그는 조회수가 안 뜨니까 꼭이요.</p>
     <h4>꼭 봐주세요</h4>
-    <ul><li>계정이나 글은 전체 공개로</li><li>다른 부부 이름·금액은 허락받고 써 주세요</li><li>종목을 사라·팔라는 얘기는 하지 않아요</li></ul>
-    <a class="cta" href="https://moabuli.com/oneteam/" target="_blank" rel="noopener">원팀 소개 페이지 보기 ›</a>
+    <ul><li>계정이나 글은 전체 공개로</li><li>다른 부부 이름·금액은 허락받고 써 주세요</li><li>특정 종목 추천 얘기는 빼 주세요</li></ul>
+    <a class="cta" href="#review" onclick="closeReview()">「후기」 게시판에 올리기 ›</a>
+    <a href="https://moabuli.com/oneteam/" target="_blank" rel="noopener" style="display:block;text-align:center;font-size:13px;color:#6B7280;margin-top:10px">원팀 소개 페이지 보기 ›</a>
     <button class="close" onclick="closeReview()">닫기</button>
   </div>`;
   document.body.appendChild(d);
+}
+
+// 12/19 결영: 후기 제출 게시판 (#review) — 서버 hub_review (sql/17_review_event.sql)
+const REVIEW_RPC = SUPA.replace('hub_api', 'hub_review');
+let REVIEWS = null, reviewBusy = false, reviewKind = '릴스';
+function reviewRpc(p){
+  const m = getMine() || {};
+  return fetch(REVIEW_RPC, {method:'POST', headers:{'apikey':SUPA_KEY, 'Content-Type':'application/json'},
+    body: JSON.stringify({p: Object.assign({cohort: COHORT, h: m.h, code: m.code}, p)})}).then(r => r.json());
+}
+function loadReviews(){
+  return reviewRpc({}).then(r => { REVIEWS = (r && r.ok) ? r.items : []; if(view==='review') render(); }).catch(() => { REVIEWS = []; if(view==='review') render(); });
+}
+const REVIEW_ERR = {url:'링크를 다시 확인해 주세요 (https:// 로 시작)', kind:'릴스·블로그 중 골라 주세요', many:'한 부부에 5개까지 올릴 수 있어요', dup:'이미 올라온 링크예요', closed:'마감됐어요', code:'다시 로그인해 주세요'};
+function reviewPick(k){ reviewKind = k; render(); }
+function reviewAdd(){
+  if(reviewBusy) return;
+  const u = (document.getElementById('rvUrl')||{}).value || '', v = (document.getElementById('rvViews')||{}).value || '';
+  if(!/^https?:\/\/\S+$/i.test(u.trim())){ toast(REVIEW_ERR.url); return; }
+  reviewBusy = true;
+  reviewRpc({op:'add', kind: reviewKind, url: u.trim(), views: v}).then(r => {
+    reviewBusy = false;
+    if(r && r.ok){ toast('후기를 올렸어요'); loadReviews(); }
+    else toast(REVIEW_ERR[r && r.error] || '잠시 뒤에 다시 해 주세요');
+  }).catch(() => { reviewBusy = false; toast('잠시 뒤에 다시 해 주세요'); });
+}
+function reviewViews(id){
+  const v = prompt('지금 조회수를 숫자로 적어 주세요');
+  if(v === null) return;
+  reviewRpc({op:'views', id, views: v}).then(r => { toast(r && r.ok ? '조회수를 적었어요' : '잠시 뒤에 다시 해 주세요'); loadReviews(); });
+}
+function reviewDel(id){
+  if(!confirm('이 후기 링크를 지울까요?')) return;
+  reviewRpc({op:'del', id}).then(r => { toast(r && r.ok ? '지웠어요' : '잠시 뒤에 다시 해 주세요'); loadReviews(); });
+}
+function reviewView(){
+  if(REVIEWS === null){ loadReviews(); }
+  const closed = new Date() > new Date('2026-12-29T00:00:00+09:00');
+  const seg = k => `<button onclick="reviewPick('${k}')" style="flex:1;padding:11px;border-radius:9px;font-size:14px;font-weight:700;cursor:pointer;${reviewKind===k?'background:#1B2A4E;color:#fff;border:1px solid #1B2A4E':'background:#fff;color:#1B2A4E;border:1px solid var(--border)'}">${k}</button>`;
+  const inp = 'width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid var(--border);border-radius:9px;font-size:14px;margin-top:8px;font-family:inherit';
+  const form = closed ? `<div class="state" style="padding:14px 0">후기 이벤트는 마감됐어요. 발표를 기다려 주세요.</div>` : `
+    <div style="display:flex;gap:8px;margin-top:4px">${seg('릴스')}${seg('블로그')}</div>
+    <input id="rvUrl" type="url" inputmode="url" placeholder="${reviewKind==='릴스'?'릴스 링크 (https://www.instagram.com/reel/…)':'블로그 글 링크 (https://blog.naver.com/…)'}" style="${inp}">
+    <input id="rvViews" type="text" inputmode="numeric" placeholder="조회수 (지금 모르면 비워 두세요)" style="${inp}">
+    <button onclick="reviewAdd()" style="width:100%;margin-top:10px;padding:13px;border:0;border-radius:9px;background:#E5487A;color:#fff;font-size:15px;font-weight:700;cursor:pointer">후기 링크 올리기</button>`;
+  const items = REVIEWS || [];
+  const list = REVIEWS === null ? `<div class="state">불러오는 중이에요…</div>`
+    : !items.length ? `<div class="state" style="padding:18px 0">아직 올라온 후기가 없어요. 첫 후기를 올려 주세요!</div>`
+    : items.map(r => `<div style="border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-top:10px;background:#fff">
+        <div style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--text-lt)"><span style="font-weight:700;color:${r.kind==='릴스'?'#E5487A':'#1B2A4E'}">${esc(r.kind)}</span><b style="color:var(--text)">${esc(r.nick)}</b><span>${esc(r.at)}</span></div>
+        <a href="${esc(r.url)}" target="_blank" rel="noopener" style="display:block;margin-top:6px;font-size:13.5px;word-break:break-all">${esc(r.url)}</a>
+        <div style="margin-top:6px;font-size:13px">조회수 <b>${r.views==null?'아직 안 적음':Number(r.views).toLocaleString()+'회'}</b>${r.views_at?` <small style="color:var(--text-lt)">(${esc(r.views_at)} 기준)</small>`:''}</div>
+        ${r.mine?`<div style="display:flex;gap:12px;margin-top:8px;font-size:12.5px"><a href="#" onclick="reviewViews(${+r.id});return false">조회수 적기</a><a href="#" onclick="reviewDel(${+r.id});return false" style="color:var(--text-lt)">지우기</a></div>`:''}
+      </div>`).join('');
+  return `<section class="sec">
+    <h2 style="margin:0">🎬 후기 이벤트 게시판</h2>
+    <p style="font-size:13.5px;color:var(--text-md);margin:6px 0 0">릴스나 블로그로 원팀 후기를 올리고 링크를 남겨 주세요. 12/28(월) 23:59 마감 · 최다 조회수 10만 원 · 릴스 상 5만 원 · 블로그 상 5만 원</p>
+    <a href="#" onclick="openReview();return false" style="display:inline-block;font-size:13px;margin-top:6px">안내·예시 다시 보기 ›</a>
+    <div style="margin-top:14px">${form}</div>
+    <h3 style="font-size:15px;margin:22px 0 0">올라온 후기 ${items.length?items.length+'개':''}</h3>
+    ${list}
+  </section>`;
 }
 function readBanner(){
   if(new Date() > new Date('2026-12-22T00:00:00+09:00')) return '';
